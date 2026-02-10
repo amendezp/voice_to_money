@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice to Money — WhatsApp Journey Mockups</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0b141a;
+            color: #e9edef;
+            min-height: 100vh;
+        }
+
+        /* ── Header ── */
+        .page-header {
+            background: #111b21;
+            border-bottom: 1px solid #222d35;
+            padding: 40px 20px 30px;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #e9edef;
+            margin-bottom: 8px;
+        }
+        .page-header p {
+            font-size: 15px;
+            color: #8696a0;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* ── Journey Navigation ── */
+        .journey-nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px;
+            flex-wrap: wrap;
+            background: #111b21;
+            border-bottom: 1px solid #222d35;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .journey-nav button {
+            background: #202c33;
+            border: 1px solid #2a3942;
+            color: #8696a0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .journey-nav button:hover,
+        .journey-nav button.active {
+            background: #005c4b;
+            border-color: #005c4b;
+            color: #e9edef;
+        }
+
+        /* ── Screens Container ── */
+        .screens-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+            padding: 40px 20px 80px;
+        }
+
+        /* ── Screen Section ── */
+        .screen-section {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            max-width: 900px;
+            width: 100%;
+        }
+        .screen-section.reverse { flex-direction: row-reverse; }
+
+        @media (max-width: 768px) {
+            .screen-section,
+            .screen-section.reverse {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* ── Annotation Panel ── */
+        .annotation {
+            flex: 1;
+            max-width: 340px;
+            padding-top: 40px;
+        }
+        .annotation .step-badge {
+            display: inline-block;
+            background: #005c4b;
+            color: #e9edef;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        .annotation h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #e9edef;
+            margin-bottom: 10px;
+        }
+        .annotation p {
+            font-size: 14px;
+            color: #8696a0;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .annotation .state-tag {
+            display: inline-block;
+            background: #202c33;
+            border: 1px solid #2a3942;
+            color: #00a884;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        .annotation .design-note {
+            background: #1a2228;
+            border-left: 3px solid #005c4b;
+            padding: 10px 14px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 12px;
+        }
+        .annotation .design-note strong {
+            color: #00a884;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .annotation .design-note span {
+            font-size: 13px;
+            color: #8696a0;
+            line-height: 1.5;
+        }
+
+        /* ── Phone Frame ── */
+        .phone-frame {
+            width: 340px;
+            min-width: 340px;
+            background: #111b21;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
+        }
+
+        /* ── WhatsApp Top Bar ── */
+        .wa-topbar {
+            background: #202c33;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #2a3942;
+        }
+        .wa-topbar .back-arrow {
+            color: #00a884;
+            font-size: 18px;
+        }
+        .wa-topbar .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #005c4b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+        }
+        .wa-topbar .contact-info {
+            flex: 1;
+        }
+        .wa-topbar .contact-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #e9edef;
+        }
+        .wa-topbar .contact-status {
+            font-size: 12px;
+            color: #8696a0;
+        }
+        .wa-topbar .icons {
+            display: flex;
+            gap: 16px;
+            color: #aebac1;
+            font-size: 18px;
+        }
+
+        /* ── Chat Area ── */
+        .wa-chat {
+            background: #0b141a;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23111b21' fill-opacity='0.6'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            padding: 16px 12px;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        /* ── Message Bubbles ── */
+        .msg {
+            max-width: 82%;
+            padding: 8px 12px 6px;
+            border-radius: 8px;
+            font-size: 14.2px;
+            line-height: 1.45;
+            position: relative;
+            word-wrap: break-word;
+        }
+        .msg .time {
+            font-size: 11px;
+            color: rgba(255,255,255,0.45);
+            float: right;
+            margin-left: 8px;
+            margin-top: 4px;
+        }
+        .msg.in .time { color: rgba(255,255,255,0.4); }
+        .msg.out .time { color: rgba(255,255,255,0.5); }
+
+        /* Inbound (user) */
+        .msg.in {
+            background: #202c33;
+            color: #e9edef;
+            align-self: flex-start;
+            border-top-left-radius: 2px;
+        }
+
+        /* Outbound (bot, looks like the other person) */
+        .msg.out {
+            background: #005c4b;
+            color: #e9edef;
+            align-self: flex-end;
+            border-top-right-radius: 2px;
+        }
+
+        /* Read receipts */
+        .msg .checks {
+            font-size: 14px;
+            color: #53bdeb;
+            margin-left: 2px;
+        }
+
+        /* Timestamp divider */
+        .date-divider {
+            text-align: center;
+            margin: 8px 0;
+        }
+        .date-divider span {
+            background: #182229;
+            color: #8696a0;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 8px;
+        }
+
+        /* Voice note bubble */
+        .voice-bubble {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+        }
+        .voice-bubble .play-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .voice-bubble .play-btn::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 10px solid #e9edef;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            margin-left: 2px;
+        }
+        .voice-waveform {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            height: 24px;
+        }
+        .voice-waveform .bar {
+            width: 3px;
+            border-radius: 2px;
+            background: rgba(255,255,255,0.5);
+        }
+        .voice-duration {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            flex-shrink: 0;
+        }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+            align-items: center;
+        }
+        .typing-indicator .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #8696a0;
+            animation: typingBounce 1.4s infinite;
+        }
+        .typing-indicator .dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator .dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-4px); opacity: 1; }
+        }
+
+        /* ── Input Bar ── */
+        .wa-input {
+            background: #202c33;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .wa-input .emoji-btn {
+            color: #8696a0;
+            font-size: 22px;
+        }
+        .wa-input .text-input {
+            flex: 1;
+            background: #2a3942;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            color: #e9edef;
+            font-size: 14px;
+        }
+        .wa-input .mic-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #00a884;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111b21;
+            font-size: 18px;
+        }
+
+        /* ── Ad Preview Card ── */
+        .ad-card {
+            background: #111b21;
+            border: 1px solid #2a3942;
+            border-radius: 12px;
+            margin: 0 12px 12px;
+            overflow: hidden;
+        }
+        .ad-card .ad-image {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, #005c4b 0%, #00a884 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+        }
+        .ad-card .ad-body {
+            padding: 12px;
+        }
+        .ad-card .ad-body h4 {
+            font-size: 14px;
+            color: #e9edef;
+            margin-bottom: 4px;
+        }
+        .ad-card .ad-body p {
+            font-size: 12px;
+            color: #8696a0;
+            line-height: 1.4;
+        }
+        .ad-card .ad-cta {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            color: #00a884;
+            font-size: 14px;
+            font-weight: 500;
+            border-top: 1px solid #2a3942;
+            text-decoration: none;
+        }
+
+        /* ── Processing animation ── */
+        .processing-dots {
+            display: inline-flex;
+            gap: 3px;
+            vertical-align: middle;
+        }
+        .processing-dots .pd {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            animation: processingPulse 1s infinite;
+        }
+        .processing-dots .pd:nth-child(2) { animation-delay: 0.15s; }
+        .processing-dots .pd:nth-child(3) { animation-delay: 0.3s; }
+        @keyframes processingPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* ── Gap / Spacer ── */
+        .msg-gap { height: 6px; }
+
+        /* ── Big flow diagram ── */
+        .flow-section {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .flow-section h2 {
+            text-align: center;
+            font-size: 22px;
+            color: #e9edef;
+            margin-bottom: 30px;
+        }
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .flow-node {
+            background: #202c33;
+            border: 1px solid #2a3942;
+            padding: 12px 20px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 120px;
+        }
+        .flow-node.active {
+            background: #005c4b;
+            border-color: #00a884;
+        }
+        .flow-node .node-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e9edef;
+        }
+        .flow-node .node-sub {
+            font-size: 11px;
+            color: #8696a0;
+            margin-top: 4px;
+        }
+        .flow-arrow {
+            color: #00a884;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* ── Separator line ── */
+        .separator {
+            width: 100%;
+            max-width: 900px;
+            height: 1px;
+            background: #222d35;
+        }
+
+        /* ── Metrics strip ── */
+        .metrics-strip {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 30px 20px;
+            flex-wrap: wrap;
+            max-width: 900px;
+        }
+        .metric {
+            text-align: center;
+        }
+        .metric .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #00a884;
+        }
+        .metric .metric-label {
+            font-size: 13px;
+            color: #8696a0;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ HEADER ═══════════════════════════════════════════ -->
+<div class="page-header">
+    <h1>Voice to Money — User Journey</h1>
+    <p>Complete WhatsApp conversation flow from ad click to loan application, showing every screen the user sees and every design decision behind it.</p>
+</div>
+
+<!-- ═══════════════════════════════════════ FLOW OVERVIEW ═══════════════════════════════════════ -->
+<div class="flow-section">
+    <h2>Conversation State Flow</h2>
+    <div class="flow-diagram">
+        <div class="flow-node">
+            <div class="node-label">📱 Ad Click</div>
+            <div class="node-sub">Meta/Instagram</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node active">
+            <div class="node-label">GREETING</div>
+            <div class="node-sub">First contact</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node active">
+            <div class="node-label">GREETING_SENT</div>
+            <div class="node-sub">Awaiting reply</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node active">
+            <div class="node-label">WAITING_VOICE</div>
+            <div class="node-sub">Core funnel</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node active">
+            <div class="node-label">PROCESSING</div>
+            <div class="node-sub">AI pipeline</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+            <div class="node-label">✅ COMPLETED</div>
+            <div class="node-sub">Application in</div>
+        </div>
+    </div>
+</div>
+
+<div class="metrics-strip">
+    <div class="metric">
+        <div class="metric-value">~4</div>
+        <div class="metric-label">Messages to voice note</div>
+    </div>
+    <div class="metric">
+        <div class="metric-value">&lt;30s</div>
+        <div class="metric-label">Greeting to prompt</div>
+    </div>
+    <div class="metric">
+        <div class="metric-value">~20s</div>
+        <div class="metric-label">Voice processing time</div>
+    </div>
+    <div class="metric">
+        <div class="metric-value">&lt;2min</div>
+        <div class="metric-label">Total journey</div>
+    </div>
+</div>
+
+<div class="separator"></div>
+
+<!-- ═══════════════════════════════════════════ SCREENS ═══════════════════════════════════════════ -->
+<div class="screens-container">
+
+<!-- ─────────────────── SCREEN 0: Ad Click ─────────────────── -->
+<div class="screen-section">
+    <div class="annotation">
+        <span class="step-badge">Step 0 — Entry</span>
+        <h3>Click-to-WhatsApp Ad</h3>
+        <p>User sees a Meta/Instagram ad for micro-lending. Tapping "Send Message" opens WhatsApp with the business number pre-filled.</p>
+        <p>The referral data (ad ID, headline, CTWA click ID) is passed through by Twilio and stored for attribution tracking.</p>
+        <div class="design-note">
+            <strong>Design Decision</strong>
+            <span>We capture <code>ReferralCtwaClid</code> on first message for Meta Conversions API attribution. The ad headline is stored so we know which creative drove each lead.</span>
+        </div>
+    </div>
+    <div class="phone-frame">
+        <div class="wa-topbar">
+            <span class="back-arrow">‹</span>
+            <div class="avatar">A</div>
+            <div class="contact-info">
+                <div class="contact-name">Aneva</div>
+                <div class="contact-status">Business Account</div>
+            </div>
+            <div class="icons">📞 ⋮</div>
+        </div>
+        <div class="wa-chat" style="min-height: 340px; justify-content: flex-end;">
+            <div class="ad-card">
+                <div class="ad-image">💰</div>
+                <div class="ad-body">
+                    <h4>Efectivo en minutos</h4>
+                    <p>Sin buro, sin aval. Solo tu voz. Hasta $50,000 MXN directo a tu cuenta.</p>
+                </div>
+                <a class="ad-cta">Enviar mensaje →</a>
+            </div>
+            <div class="msg in">
+                Hola, me interesa el credito
+                <span class="time">10:02</span>
+            </div>
+        </div>
+        <div class="wa-input">
+            <span class="emoji-btn">☺</span>
+            <div class="text-input" style="color: #8696a0;">Mensaje</div>
+            <div class="mic-btn">🎤</div>
+        </div>
+    </div>
+</div>
+
+<div class="separator"></div>
+
+<!-- ─────────────────── SCREEN 1: Greeting ─────────────────── -->
+<div class="screen-section reverse">
+    <div class="annotation">
+        <span class="step-badge">Step 1 — Greeting</span>
+        <h3>First Bot Response</h3>
+        <p>The bot responds within 1-2 seconds with a casual, personalized greeting. Uses the user's WhatsApp profile first name.</p>
+        <p>The message is intentionally short — one line, one bubble. No walls of text.</p>
+        <span class="state-tag">GREETING → GREETING_SENT</span>
+        <div class="design-note">
+            <strong>Why this works</strong>
+            <span>Randomized from 5 variants. "que tal" / "que onda" / "cuentame" — natural LATAM Spanish. No "estimado usuario", no corporate tone.</span>
+        </div>
+    </div>
+    <div class="phone-frame">
+        <div class="wa-topbar">
+            <span class="back-arrow">‹</span>
+            <div class="avatar">A</div>
+            <div class="contact-info">
+                <div class="contact-name">Aneva</div>
+                <div class="contact-status">en linea</div>
+            </div>
+            <div class="icons">📞 ⋮</div>
+        </div>
+        <div class="wa-chat">
+            <div class="date-divider"><span>HOY</span></div>
+            <div class="msg in">
+                Hola, me interesa el credito
+                <span class="time">10:02</span>
+            </div>
+            <div class="msg-gap"></div>
+            <div class="msg out">
+                hey maria! que tal, vi que te interesa efectivo rapido, me cuentas?
+                <span class="time">10:02 <span class="checks">✓✓</span></span>
+            </div>
+        </div>
+        <div class="wa-input">
+            <span class="emoji-btn">☺</span>
+            <div class="text-input" style="color: #8696a0;">Mensaje</div>
+            <div class="mic-btn">🎤</div>
+        </div>
+    </div>
+</div>
+
+<div class="separator"></div>
+
+<!-- ─────────────────── SCREEN 2: Voice Note Prompt ─────────────────── -->
+<div class="screen-section">
+    <div class="annotation">
+        <span class="step-badge">Step 2 — The Ask</span>
+        <h3>Voice Note Prompt</h3>
+        <p>User replies with anything ("si", "como funciona", etc.). Bot responds with 3 separate messages — sent with typing delays between them.</p>
+        <p>The messages arrive 1-3 seconds apart, mimicking real typing rhythm.</p>
+        <span class="state-tag">GREETING_SENT → WAITING_VOICE_NOTE</span>
+        <div class="design-note">
+            <strong>3 bubbles, not 1</strong>
+            <span>Real people text in bursts. "perfecto" → pause → explanation → pause → the ask. Sending one mega-paragraph screams bot. The 50ms/char delay between messages is critical.</span>
+        </div>
+    </div>
+    <div class="phone-frame">
+        <div class="wa-topbar">
+            <span class="back-arrow">‹</span>
+            <div class="avatar">A</div>
+            <div class="contact-info">
+                <div class="contact-name">Aneva</div>
+                <div class="contact-status">escribiendo...</div>
+            </div>
+            <div class="icons">📞 ⋮</div>
+        </div>
+        <div class="wa-chat">
+            <div class="date-divider"><span>HOY</span></div>
+            <div class="msg in">
+                Hola, me interesa el credito
+                <span class="time">10:02</span>
+            </div>
+            <div class="msg out">
+                hey maria! que tal, vi que te interesa efectivo rapido, me cuentas?
+                <span class="time">10:02 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg-gap"></div>
+            <div class="msg in">
+                si hola como funciona?
+                <span class="time">10:03</span>
+            </div>
+            <div class="msg-gap"></div>
+            <div class="msg out">
+                perfecto maria, mira te explico rapidito
+                <span class="time">10:03 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg out">
+                para darte tu efectivo lo mas rapido posible necesito que me mandes una notita de voz
+                <span class="time">10:03 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg out">
+                de 1-2 minutos explicandome quien eres, a que te dedicas, cuanto dinero necesitas, para que lo quieres, y cuando piensas repagarlo. con eso tendras tu efectivo en minutos en tu cuenta 🎤
+                <span class="time">10:03 <span class="checks">✓✓</span></span>
+            </div>
+        </div>
+        <div class="wa-input">
+            <span class="emoji-btn">☺</span>
+            <div class="text-input" style="color: #8696a0;">Mensaje</div>
+            <div class="mic-btn">🎤</div>
+        </div>
+    </div>
+</div>
+
+<div class="separator"></div>
+
+<!-- ─────────────────── SCREEN 3a: FAQ Detour ─────────────────── -->
+<div class="screen-section reverse">
+    <div class="annotation">
+        <span class="step-badge">Step 2b — Detour</span>
+        <h3>FAQ Question (Edge Case)</h3>
+        <p>User asks a question instead of sending a voice note. Bot answers it in the same casual tone, then redirects back toward the voice note.</p>
+        <p>Keyword matching catches: cuanto, interes, tasa, requisitos, tiempo, seguro, como funciona.</p>
+        <span class="state-tag">WAITING_VOICE_NOTE → WAITING_VOICE_NOTE</span>
+        <div class="design-note">
+            <strong>Answer, then redirect</strong>
+            <span>Never ignore the question. Answer it honestly and casually, then gently steer back: "bueno entonces cuando quieras mandame tu nota de voz"</span>
+        </div>
+    </div>
+    <div class="phone-frame">
+        <div class="wa-topbar">
+            <span class="back-arrow">‹</span>
+            <div class="avatar">A</div>
+            <div class="contact-info">
+                <div class="contact-name">Aneva</div>
+                <div class="contact-status">en linea</div>
+            </div>
+            <div class="icons">📞 ⋮</div>
+        </div>
+        <div class="wa-chat">
+            <div class="msg out" style="margin-top: auto;">
+                de 1-2 minutos explicandome quien eres, a que te dedicas, cuanto dinero necesitas, para que lo quieres, y cuando piensas repagarlo. con eso tendras tu efectivo en minutos en tu cuenta 🎤
+                <span class="time">10:03 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg-gap"></div>
+            <div class="msg in">
+                y cuanto prestan? que requisitos piden?
+                <span class="time">10:04</span>
+            </div>
+            <div class="msg-gap"></div>
+            <div class="msg out">
+                los montos van desde $500 hasta $50,000 pesos, dependiendo de tu perfil
+                <span class="time">10:04 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg out">
+                bueno entonces cuando quieras mandame tu nota de voz y arrancamos 🎤
+                <span class="time">10:04 <span class="checks">✓✓</span></span>
+            </div>
+        </div>
+        <div class="wa-input">
+            <span class="emoji-btn">☺</span>
+            <div class="text-input" style="color: #8696a0;">Mensaje</div>
+            <div class="mic-btn">🎤</div>
+        </div>
+    </div>
+</div>
+
+<div class="separator"></div>
+
+<!-- ─────────────────── SCREEN 3b: Wrong Media ─────────────────── -->
+<div class="screen-section">
+    <div class="annotation">
+        <span class="step-badge">Step 2c — Detour</span>
+        <h3>Wrong Media (Edge Case)</h3>
+        <p>User sends a photo or document instead of a voice note. Bot playfully corrects them and redirects to the mic button.</p>
+        <span class="state-tag">WAITING_VOICE_NOTE → WAITING_VOICE_NOTE</span>
+        <div class="design-note">
+            <strong>Tone matters here</strong>
+            <span>"jaja no ese no es el formato" — never scold the user. Light humor, then clear instruction. The "jaja" and casual phrasing keep it feeling like a friend helping.</span>
+        </div>
+    </div>
+    <div class="phone-frame">
+        <div class="wa-topbar">
+            <span class="back-arrow">‹</span>
+            <div class="avatar">A</div>
+            <div class="contact-info">
+                <div class="contact-name">Aneva</div>
+                <div class="contact-status">en linea</div>
+            </div>
+            <div class="icons">📞 ⋮</div>
+        </div>
+        <div class="wa-chat">
+            <div class="msg out" style="margin-top: auto;">
+                bueno entonces cuando quieras mandame tu nota de voz y arrancamos 🎤
+                <span class="time">10:04 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg-gap"></div>
+            <div class="msg in" style="background: #202c33;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:28px;">🖼️</span>
+                    <div>
+                        <div style="font-size:13px;color:#e9edef;">foto_ine.jpg</div>
+                        <div style="font-size:11px;color:#8696a0;">245 KB · image/jpeg</div>
+                    </div>
+                </div>
+                <span class="time">10:05</span>
+            </div>
+            <div class="msg-gap"></div>
+            <div class="msg out">
+                jaja no ese no es el formato, mandame un audio de voz porfa, dale al mic y cuentame todo ahi
+                <span class="time">10:05 <span class="checks">✓✓</span></span>
+            </div>
+        </div>
+        <div class="wa-input">
+            <span class="emoji-btn">☺</span>
+            <div class="text-input" style="color: #8696a0;">Mensaje</div>
+            <div class="mic-btn">🎤</div>
+        </div>
+    </div>
+</div>
+
+<div class="separator"></div>
+
+<!-- ─────────────────── SCREEN 4: Voice Note Received ─────────────────── -->
+<div class="screen-section reverse">
+    <div class="annotation">
+        <span class="step-badge">Step 3 — The Voice Note</span>
+        <h3>Voice Note Received</h3>
+        <p>User records and sends a 1-2 minute voice note. Bot immediately acknowledges receipt, then starts the background processing pipeline.</p>
+        <p>The acknowledgment arrives within 1-2 seconds. Processing happens silently in the background over the next 10-20 seconds.</p>
+        <span class="state-tag">WAITING_VOICE_NOTE → PROCESSING_VOICE</span>
+        <div class="design-note">
+            <strong>Instant ack, async processing</strong>
+            <span>The "listo ya me llego!" message goes out immediately via Twilio REST API. The download→transcribe→analyze pipeline runs in a background task. The user never waits without feedback.</span>
+        </div>
+    </div>
+    <div class="phone-frame">
+        <div class="wa-topbar">
+            <span class="back-arrow">‹</span>
+            <div class="avatar">A</div>
+            <div class="contact-info">
+                <div class="contact-name">Aneva</div>
+                <div class="contact-status">en linea</div>
+            </div>
+            <div class="icons">📞 ⋮</div>
+        </div>
+        <div class="wa-chat">
+            <div class="msg out" style="margin-top: auto;">
+                de 1-2 minutos explicandome quien eres, a que te dedicas, cuanto dinero necesitas, para que lo quieres, y cuando piensas repagarlo. con eso tendras tu efectivo en minutos en tu cuenta 🎤
+                <span class="time">10:03 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg-gap"></div>
+            <!-- Voice note bubble -->
+            <div class="msg in" style="padding: 4px 8px;">
+                <div class="voice-bubble">
+                    <div class="play-btn"></div>
+                    <div class="voice-waveform">
+                        <div class="bar" style="height:6px"></div><div class="bar" style="height:12px"></div><div class="bar" style="height:8px"></div><div class="bar" style="height:18px"></div><div class="bar" style="height:14px"></div><div class="bar" style="height:20px"></div><div class="bar" style="height:10px"></div><div class="bar" style="height:16px"></div><div class="bar" style="height:22px"></div><div class="bar" style="height:12px"></div><div class="bar" style="height:8px"></div><div class="bar" style="height:18px"></div><div class="bar" style="height:14px"></div><div class="bar" style="height:6px"></div><div class="bar" style="height:10px"></div><div class="bar" style="height:20px"></div><div class="bar" style="height:16px"></div><div class="bar" style="height:8px"></div><div class="bar" style="height:12px"></div><div class="bar" style="height:18px"></div><div class="bar" style="height:6px"></div><div class="bar" style="height:14px"></div><div class="bar" style="height:10px"></div><div class="bar" style="height:20px"></div><div class="bar" style="height:8px"></div><div class="bar" style="height:16px"></div><div class="bar" style="height:12px"></div><div class="bar" style="height:6px"></div>
+                    </div>
+                    <div class="voice-duration">1:23</div>
+                </div>
+                <span class="time" style="clear:both;">10:06</span>
+            </div>
+            <div class="msg-gap"></div>
+            <div class="msg out">
+                listo ya me llego tu audio! dejame checarlo rapidito
+                <span class="time">10:06 <span class="checks">✓✓</span></span>
+            </div>
+        </div>
+        <div class="wa-input">
+            <span class="emoji-btn">☺</span>
+            <div class="text-input" style="color: #8696a0;">Mensaje</div>
+            <div class="mic-btn">🎤</div>
+        </div>
+    </div>
+</div>
+
+<div class="separator"></div>
+
+<!-- ─────────────────── SCREEN 5: Confirmation ─────────────────── -->
+<div class="screen-section">
+    <div class="annotation">
+        <span class="step-badge">Step 4 — Confirmation</span>
+        <h3>Application Confirmed</h3>
+        <p>After ~15-20 seconds of background processing, the bot sends the confirmation. It mirrors back the extracted data (amount, purpose) so the user knows they were understood.</p>
+        <p>4 short messages arrive in sequence with typing delays. Ends with a warm close.</p>
+        <span class="state-tag">PROCESSING_VOICE → COMPLETED</span>
+        <div class="design-note">
+            <strong>Mirror the data back</strong>
+            <span>"credito de $5,000 para inventario de tu negocio" — confirms the AI understood correctly. Builds trust. If the AI got it wrong, the user would correct it here (future iteration).</span>
+        </div>
+    </div>
+    <div class="phone-frame">
+        <div class="wa-topbar">
+            <span class="back-arrow">‹</span>
+            <div class="avatar">A</div>
+            <div class="contact-info">
+                <div class="contact-name">Aneva</div>
+                <div class="contact-status">en linea</div>
+            </div>
+            <div class="icons">📞 ⋮</div>
+        </div>
+        <div class="wa-chat">
+            <!-- Voice note -->
+            <div class="msg in" style="padding: 4px 8px; margin-top: auto;">
+                <div class="voice-bubble">
+                    <div class="play-btn"></div>
+                    <div class="voice-waveform">
+                        <div class="bar" style="height:6px"></div><div class="bar" style="height:12px"></div><div class="bar" style="height:8px"></div><div class="bar" style="height:18px"></div><div class="bar" style="height:14px"></div><div class="bar" style="height:20px"></div><div class="bar" style="height:10px"></div><div class="bar" style="height:16px"></div><div class="bar" style="height:22px"></div><div class="bar" style="height:12px"></div><div class="bar" style="height:8px"></div><div class="bar" style="height:18px"></div><div class="bar" style="height:14px"></div><div class="bar" style="height:6px"></div><div class="bar" style="height:10px"></div><div class="bar" style="height:20px"></div>
+                    </div>
+                    <div class="voice-duration">1:23</div>
+                </div>
+                <span class="time" style="clear:both;">10:06</span>
+            </div>
+            <div class="msg out">
+                listo ya me llego tu audio! dejame checarlo rapidito
+                <span class="time">10:06 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg-gap"></div>
+            <div class="msg-gap"></div>
+            <div class="msg out">
+                listo maria! ya revise tu nota de voz
+                <span class="time">10:07 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg out">
+                entonces buscas un credito de $5,000 para inventario de tu negocio, ya quedo registrada tu solicitud
+                <span class="time">10:07 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg out">
+                en breve te contacta alguien de nuestro equipo para los detalles finales y la transferencia
+                <span class="time">10:07 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg out">
+                cualquier duda me escribes por aqui 💪
+                <span class="time">10:07 <span class="checks">✓✓</span></span>
+            </div>
+        </div>
+        <div class="wa-input">
+            <span class="emoji-btn">☺</span>
+            <div class="text-input" style="color: #8696a0;">Mensaje</div>
+            <div class="mic-btn">🎤</div>
+        </div>
+    </div>
+</div>
+
+<div class="separator"></div>
+
+<!-- ─────────────────── SCREEN 6: Idle Reminder ─────────────────── -->
+<div class="screen-section reverse">
+    <div class="annotation">
+        <span class="step-badge">Edge Case — Idle</span>
+        <h3>30-Minute Reminder</h3>
+        <p>If the user goes silent for 30 minutes after receiving the voice note prompt, the bot sends a single gentle nudge.</p>
+        <p>If they go silent again for another 30 minutes, the conversation is marked as ABANDONED. No further messages.</p>
+        <span class="state-tag">WAITING_VOICE_NOTE → IDLE_REMINDER</span>
+        <div class="design-note">
+            <strong>One nudge, not spam</strong>
+            <span>Just one reminder. Aggressive follow-up feels desperate and gets you blocked. The "{name}" personalization keeps it feeling like a real person checking in.</span>
+        </div>
+    </div>
+    <div class="phone-frame">
+        <div class="wa-topbar">
+            <span class="back-arrow">‹</span>
+            <div class="avatar">A</div>
+            <div class="contact-info">
+                <div class="contact-name">Aneva</div>
+                <div class="contact-status">en linea</div>
+            </div>
+            <div class="icons">📞 ⋮</div>
+        </div>
+        <div class="wa-chat">
+            <div class="msg out" style="margin-top: auto;">
+                de 1-2 minutos explicandome quien eres, a que te dedicas, cuanto dinero necesitas, para que lo quieres, y cuando piensas repagarlo. con eso tendras tu efectivo en minutos en tu cuenta 🎤
+                <span class="time">10:03 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg-gap"></div>
+            <div class="msg-gap"></div>
+            <div class="date-divider"><span style="font-size:11px;">30 MIN LATER</span></div>
+            <div class="msg-gap"></div>
+            <div class="msg out">
+                oye maria por aqui sigo, cuando puedas mandame tu audio y arrancamos
+                <span class="time">10:33 <span class="checks">✓✓</span></span>
+            </div>
+        </div>
+        <div class="wa-input">
+            <span class="emoji-btn">☺</span>
+            <div class="text-input" style="color: #8696a0;">Mensaje</div>
+            <div class="mic-btn">🎤</div>
+        </div>
+    </div>
+</div>
+
+<div class="separator"></div>
+
+<!-- ─────────────────── SCREEN 7: Processing Error ─────────────────── -->
+<div class="screen-section">
+    <div class="annotation">
+        <span class="step-badge">Edge Case — Error</span>
+        <h3>Processing Failure</h3>
+        <p>If the voice note can't be processed (download fails, transcription returns garbage, AI extraction errors), the bot casually asks for a retry.</p>
+        <p>The user never sees technical error messages. Just a human-sounding "ups, mandamelo otra vez".</p>
+        <span class="state-tag">PROCESSING_VOICE → WAITING_VOICE_NOTE</span>
+        <div class="design-note">
+            <strong>Graceful degradation</strong>
+            <span>The pipeline tracks exactly which step failed (downloading/transcribing/analyzing) in the database, but the user just sees a friendly retry request. No stack traces.</span>
+        </div>
+    </div>
+    <div class="phone-frame">
+        <div class="wa-topbar">
+            <span class="back-arrow">‹</span>
+            <div class="avatar">A</div>
+            <div class="contact-info">
+                <div class="contact-name">Aneva</div>
+                <div class="contact-status">en linea</div>
+            </div>
+            <div class="icons">📞 ⋮</div>
+        </div>
+        <div class="wa-chat">
+            <!-- Voice note -->
+            <div class="msg in" style="padding: 4px 8px; margin-top: auto;">
+                <div class="voice-bubble">
+                    <div class="play-btn"></div>
+                    <div class="voice-waveform">
+                        <div class="bar" style="height:4px"></div><div class="bar" style="height:6px"></div><div class="bar" style="height:4px"></div><div class="bar" style="height:5px"></div><div class="bar" style="height:4px"></div><div class="bar" style="height:6px"></div><div class="bar" style="height:4px"></div><div class="bar" style="height:5px"></div>
+                    </div>
+                    <div class="voice-duration">0:03</div>
+                </div>
+                <span class="time" style="clear:both;">10:08</span>
+            </div>
+            <div class="msg-gap"></div>
+            <div class="msg out">
+                va recibido! ya lo estoy revisando, un momentito
+                <span class="time">10:08 <span class="checks">✓✓</span></span>
+            </div>
+            <div class="msg-gap"></div>
+            <div class="msg out">
+                ups hubo un problemita con tu audio, me lo puedes mandar otra vez porfa?
+                <span class="time">10:08 <span class="checks">✓✓</span></span>
+            </div>
+        </div>
+        <div class="wa-input">
+            <span class="emoji-btn">☺</span>
+            <div class="text-input" style="color: #8696a0;">Mensaje</div>
+            <div class="mic-btn">🎤</div>
+        </div>
+    </div>
+</div>
+
+</div><!-- end screens-container -->
+
+<!-- ═══════════════════════════════════════ FOOTER ═══════════════════════════════════════ -->
+<div style="text-align:center; padding: 40px 20px; color: #8696a0; font-size: 13px; border-top: 1px solid #222d35;">
+    Voice to Money — Product Mockups · All screens show randomized script variants · Actual conversations will vary
+</div>
+
+</body>
+</html>

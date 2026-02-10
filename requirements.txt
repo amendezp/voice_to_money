@@ -1,0 +1,28 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# Twilio
+twilio==9.4.1
+
+# Supabase
+supabase==2.12.0
+
+# Transcription
+deepgram-sdk==3.11.0
+openai==1.59.0
+
+# AI Analysis (Anthropic fallback)
+anthropic==0.44.0
+
+# HTTP client
+httpx==0.28.1
+
+# Settings
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+
+# Dev & testing
+pytest==8.3.4
+pytest-asyncio==0.25.0
